@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мерчендайер</title>
+    <style>
+        /* Основные стили */
+        :root {
+            --primary-color: #4a6de5;
+            --secondary-color: #f8f9fa;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --light-color: #ffffff;
+            --dark-color: #343a40;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Стили для кнопок */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 5px;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: var(--box-shadow);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #3a5bd9;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: var(--light-color);
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: var(--light-color);
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e2e6ea;
+        }
+
+        /* Стили для карточек */
+        .card {
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        /* Стили для модального окна */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            width: 90%;
+            max-width: 500px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .close-button {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+
+        .modal-body {
+            margin-bottom: 20px;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* Стили для списка торговых точек */
+        .store-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .store-item {
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 5px solid transparent;
+        }
+
+        .store-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .store-item.active {
+            border-left-color: var(--success-color);
+            background-color: #f0fff4;
+        }
+
+        .store-item.checked-in {
+            border-left-color: var(--primary-color);
+            background-color: #f0f7ff;
+        }
+
+        .store-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .store-address {
+            color: #6c757d;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .store-status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-not-visited {
+            background-color: #e9ecef;
+            color: #6c757d;
+        }
+
+        .status-checked-in {
+            background-color: #cce5ff;
+            color: var(--primary-color);
+        }
+
+        .status-completed {
+            background-color: #d4edda;
+            color: var(--success-color);
+        }
+
+        /* Стили для галереи фотографий */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .photo-item {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            aspect-ratio: 1/1;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-delete {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background-color: rgba(220, 53, 69, 0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        /* Стили для чата */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 400px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background-color: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message.sent {
+            align-items: flex-end;
+        }
+
+        .message.received {
+            align-items: flex-start;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            word-wrap: break-word;
+        }
+
+        .message.sent .message-content {
+            background-color: var(--primary-color);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.received .message-content {
+            background-color: white;
+            color: var(--dark-color);
+            border-bottom-left-radius: 5px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .message-time {
+            font-size: 12px;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        .chat-input-container {
+            display: flex;
+            padding: 10px;
+            background-color: white;
+            border-top: 1px solid #ddd;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .send-button {
+            margin-left: 10px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        /* Стили для главной страницы */
+        .main-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .main-title {
+            font-size: 32px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .main-subtitle {
+            color: #6c757d;
+            font-size: 18px;
+        }
+
+        .start-button {
+            display: block;
+            margin: 30px auto;
+            padding: 15px 30px;
+            font-size: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            box-shadow: var(--box-shadow);
+            transition: all 0.3s ease;
+        }
+
+        .start-button:hover {
+            background-color: #3a5bd9;
+            transform: translateY(-3px);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .store-list {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+            }
+
+            .photo-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- React и Babel для трансляции JSX -->
+    <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Весь код приложения в одном файле -->
+    <script type="text/babel">
+        // Компонент для отображения списка торговых точек
+        const StoreList = ({ stores, onStoreClick }) => {
+            // Функция для определения класса статуса
+            const getStatusClass = (status) => {
+                switch (status) {
+                    case 'not-visited':
+                        return 'status-not-visited';
+                    case 'checked-in':
+                        return 'status-checked-in';
+                    case 'completed':
+                        return 'status-completed';
+                    default:
+                        return 'status-not-visited';
+                }
+            };
+
+            // Функция для определения текста статуса
+            const getStatusText = (status) => {
+                switch (status) {
+                    case 'not-visited':
+                        return 'Не посещена';
+                    case 'checked-in':
+                        return 'Check-in';
+                    case 'completed':
+                        return 'Завершена';
+                    default:
+                        return 'Не посещена';
+                }
+            };
+
+            return (
+                <div className="store-list">
+                    {stores.map(store => (
+                        <div
+                            key={store.id}
+                            className={`store-item ${store.status === 'checked-in' ? 'checked-in' : ''} ${store.status === 'completed' ? 'active' : ''}`}
+                            onClick={() => onStoreClick(store)}
+                        >
+                            <div className="store-name">{store.name}</div>
+                            <div className="store-address">{store.address}</div>
+                            <div className="store-status-container">
+                                <span className={`store-status ${getStatusClass(store.status)}`}>
+                                    {getStatusText(store.status)}
+                                </span>
+                                {store.checkInTime && (
+                                    <span style={{ fontSize: '12px', color: '#6c757d', marginLeft: '10px' }}>
+                                        Check-in: {new Date(store.checkInTime).toLocaleTimeString()}
+                                    </span>
+                                )}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            );
+        };
+
+        // Компонент модального окна для работы с торговой точкой
+        const StoreModal = ({ store, onClose, onStatusUpdate }) => {
+            const [photos, setPhotos] = React.useState([]);
+            const [showCamera, setShowCamera] = React.useState(false);
+            const [comment, setComment] = React.useState('');
+
+            // Функция для обработки Check-in
+            const handleCheckIn = () => {
+                const now = new Date();
+                onStatusUpdate(store.id, 'checked-in', now);
+            };
+
+            // Функция для обработки Check-out
+            const handleCheckOut = () => {
+                const now = new Date();
+                onStatusUpdate(store.id, 'completed', store.checkInTime, now);
+                onClose();
+            };
+
+            // Функция для имитации съемки фотографии
+            const handleTakePhoto = () => {
+                // В реальном приложении здесь будет интеграция с камерой устройства
+                // Для демонстрации просто добавляем случайное изображение
+                const newPhoto = {
+                    id: Date.now(),
+                    url: `https://picsum.photos/seed/${Math.random().toString(36).substring(7)}/300/300.jpg`,
+                    timestamp: new Date()
+                };
+                setPhotos([...photos, newPhoto]);
+                setShowCamera(false);
+            };
+
+            // Функция для удаления фотографии
+            const handleDeletePhoto = (photoId) => {
+                setPhotos(photos.filter(photo => photo.id !== photoId));
+            };
+
+            // Функция для отправки отчета менеджеру
+            const handleSendReport = () => {
+                // В реальном приложении здесь будет отправка данных на сервер
+                alert(`Отчет для ${store.name} отправлен менеджеру!\nКоличество фото: ${photos.length}\nКомментарий: ${comment || 'нет'}`);
+                onClose();
+            };
+
+            // Определение статуса для отображения кнопок
+            const isCheckedIn = store.status === 'checked-in';
+            const isCompleted = store.status === 'completed';
+
+            return (
+                <div className="modal">
+                    <div className="modal-content">
+                        <div className="modal-header">
+                            <h3 className="modal-title">{store.name}</h3>
+                            <button className="close-button" onClick={onClose}>&times;</button>
+                        </div>
+
+                        <div className="modal-body">
+                            <p><strong>Адрес:</strong> {store.address}</p>
+
+                            {store.checkInTime && (
+                                <p><strong>Время Check-in:</strong> {new Date(store.checkInTime).toLocaleString()}</p>
+                            )}
+
+                            {store.checkOutTime && (
+                                <p><strong>Время Check-out:</strong> {new Date(store.checkOutTime).toLocaleString()}</p>
+                            )}
+
+                            <div className="modal-actions" style={{ margin: '20px 0', display: 'flex', gap: '10px' }}>
+                                {!isCompleted && (
+                                    <button
+                                        className={`btn ${isCheckedIn ? 'btn-danger' : 'btn-success'}`}
+                                        onClick={isCheckedIn ? handleCheckOut : handleCheckIn}
+                                    >
+                                        {isCheckedIn ? 'Check-out' : 'Check-in'}
+                                    </button>
+                                )}
+
+                                {isCheckedIn && (
+                                    <button
+                                        className="btn btn-primary"
+                                        onClick={() => setShowCamera(!showCamera)}
+                                    >
+                                        <i className="fas fa-camera"></i> Сделать фото
+                                    </button>
+                                )}
+                            </div>
+
+                            {showCamera && (
+                                <div className="camera-container" style={{ margin: '20px 0', textAlign: 'center' }}>
+                                    <div style={{
+                                        width: '100%',
+                                        height: '200px',
+                                        backgroundColor: '#f0f0f0',
+                                        display: 'flex',
+                                        justifyContent: 'center',
+                                        alignItems: 'center',
+                                        borderRadius: '8px',
+                                        marginBottom: '10px'
+                                    }}>
+                                        <p>Предпросмотр камеры</p>
+                                    </div>
+                                    <button className="btn btn-success" onClick={handleTakePhoto}>
+                                        Сфотографировать
+                                    </button>
+                                    <button className="btn btn-secondary" onClick={() => setShowCamera(false)}>
+                                        Отмена
+                                    </button>
+                                </div>
+                            )}
+
+                            {photos.length > 0 && (
+                                <div className="photo-section">
+                                    <h4>Сделанные фотографии ({photos.length})</h4>
+                                    <div className="photo-gallery">
+                                        {photos.map(photo => (
+                                            <div key={photo.id} className="photo-item">
+                                                <img src={photo.url} alt={`Фото ${photo.id}`} />
+                                                <button
+                                                    className="photo-delete"
+                                                    onClick={() => handleDeletePhoto(photo.id)}
+                                                >
+                                                    &times;
+                                                </button>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+                            {isCheckedIn && (
+                                <div className="comment-section" style={{ marginTop: '20px' }}>
+                                    <h4>Комментарий</h4>
+                                    <textarea
+                                        className="form-control"
+                                        rows="3"
+                                        placeholder="Введите комментарий..."
+                                        value={comment}
+                                        onChange={(e) => setComment(e.target.value)}
+                                        style={{ width: '100%', padding: '10px', borderRadius: '4px', border: '1px solid #ddd' }}
+                                    ></textarea>
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="modal-footer">
+                            <button className="btn btn-secondary" onClick={onClose}>
+                                Закрыть
+                            </button>
+
+                            {isCheckedIn && photos.length > 0 && (
+                                <button className="btn btn-primary" onClick={handleSendReport}>
+                                    Отправить отчет менеджеру
+                                </button>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // Компонент для отображения галереи фотографий
+        const PhotoGallery = ({ photos, onDeletePhoto }) => {
+            if (!photos || photos.length === 0) {
+                return (
+                    <div className="empty-gallery">
+                        <p>Нет фотографий</p>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="photo-gallery">
+                    {photos.map(photo => (
+                        <div key={photo.id} className="photo-item">
+                            <img src={photo.url} alt={`Фото ${photo.id}`} />
+                            <button
+                                className="photo-delete"
+                                onClick={() => onDeletePhoto(photo.id)}
+                            >
+                                &times;
+                            </button>
+                            <div className="photo-timestamp" style={{
+                                position: 'absolute',
+                                bottom: '0',
+                                left: '0',
+                                right: '0',
+                                background: 'rgba(0,0,0,0.5)',
+                                color: 'white',
+                                padding: '2px 5px',
+                                fontSize: '10px',
+                                textAlign: 'center'
+                            }}>
+                                {new Date(photo.timestamp).toLocaleTimeString()}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            );
+        };
+
+        // Компонент для чата с менеджером
+        const Chat = () => {
+            const [messages, setMessages] = React.useState([
+                { id: 1, text: 'Добрый день! Как проходит рабочий день?', sent: false, timestamp: new Date(Date.now() - 3600000) },
+                { id: 2, text: 'Добрый день! Все хорошо, начал обход торговых точек.', sent: true, timestamp: new Date(Date.now() - 3500000) },
+                { id: 3, text: 'Отлично! Не забудьте отправить фотографии выкладки после посещения каждой точки.', sent: false, timestamp: new Date(Date.now() - 3400000) },
+                { id: 4, text: 'Обязательно, все сделаю согласно плану.', sent: true, timestamp: new Date(Date.now() - 3300000) },
+            ]);
+
+            const [newMessage, setNewMessage] = React.useState('');
+
+            // Функция для отправки сообщения
+            const handleSendMessage = () => {
+                if (newMessage.trim() === '') return;
+
+                const message = {
+                    id: Date.now(),
+                    text: newMessage,
+                    sent: true,
+                    timestamp: new Date()
+                };
+
+                setMessages([...messages, message]);
+                setNewMessage('');
+
+                // Имитация ответа менеджера через 2 секунды
+                setTimeout(() => {
+                    const responses = [
+                        'Спасибо за информацию!',
+                        'Хорошо, жду отчет.',
+                        'Понял, действуйте.',
+                        'Окей, сообщите о результатах.',
+                        'Договорились, удачи!'
+                    ];
+
+                    const response = {
+                        id: Date.now(),
+                        text: responses[Math.floor(Math.random() * responses.length)],
+                        sent: false,
+                        timestamp: new Date()
+                    };
+
+                    setMessages(prev => [...prev, response]);
+                }, 2000);
+            };
+
+            // Функция для обработки нажатия Enter
+            const handleKeyPress = (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleSendMessage();
+                }
+            };
+
+            // Функция для форматирования времени
+            const formatTime = (date) => {
+                return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            };
+
+            // Прокрутка чата вниз при добавлении новых сообщений
+            const messagesEndRef = React.useRef(null);
+
+            React.useEffect(() => {
+                messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+            }, [messages]);
+
+            return (
+                <div className="chat-container card">
+                    <div className="card-header">
+                        <h3 className="card-title">Чат с менеджером</h3>
+                    </div>
+
+                    <div className="chat-messages">
+                        {messages.map(message => (
+                            <div key={message.id} className={`message ${message.sent ? 'sent' : 'received'}`}>
+                                <div className="message-content">{message.text}</div>
+                                <div className="message-time">{formatTime(message.timestamp)}</div>
+                            </div>
+                        ))}
+                        <div ref={messagesEndRef} />
+                    </div>
+
+                    <div className="chat-input-container">
+                        <textarea
+                            className="chat-input"
+                            placeholder="Введите сообщение..."
+                            value={newMessage}
+                            onChange={(e) => setNewMessage(e.target.value)}
+                            onKeyPress={handleKeyPress}
+                            rows={1}
+                            style={{ resize: 'none' }}
+                        />
+                        <button className="send-button" onClick={handleSendMessage}>
+                            <i className="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            );
+        };
+
+        // Главный компонент приложения
+        const App = () => {
+            const [workStarted, setWorkStarted] = React.useState(false);
+            const [showChat, setShowChat] = React.useState(false);
+
+            // Пример данных о торговых точках
+            const [stores, setStores] = React.useState([
+                { id: 1, name: 'Магазин "Пятерочка"', address: 'ул. Ленина, 10', status: 'not-visited', checkInTime: null, checkOutTime: null },
+                { id: 2, name: 'Супермаркет "Магнит"', address: 'пр. Мира, 25', status: 'not-visited', checkInTime: null, checkOutTime: null },
+                { id: 3, name: 'Торговый центр "Европа"', address: 'ул. Центральная, 5', status: 'not-visited', checkInTime: null, checkOutTime: null },
+                { id: 4, name: 'Мини-маркет "У дома"', address: 'ул. Садовая, 15', status: 'not-visited', checkInTime: null, checkOutTime: null },
+                { id: 5, name: 'Гипермаркет "Лента"', address: 'ш. Московское, 42', status: 'not-visited', checkInTime: null, checkOutTime: null },
+            ]);
+
+            const [selectedStore, setSelectedStore] = React.useState(null);
+            const [showModal, setShowModal] = React.useState(false);
+
+            // Функция для начала работы
+            const handleStartWork = () => {
+                setWorkStarted(true);
+            };
+
+            // Функция для открытия модального окна
+            const handleStoreClick = (store) => {
+                setSelectedStore(store);
+                setShowModal(true);
+            };
+
+            // Функция для закрытия модального окна
+            const handleCloseModal = () => {
+                setShowModal(false);
+                setSelectedStore(null);
+            };
+
+            // Функция для обновления статуса торговой точки
+            const handleStoreStatusUpdate = (storeId, newStatus, checkInTime = null, checkOutTime = null) => {
+                setStores(prevStores =>
+                    prevStores.map(store =>
+                        store.id === storeId
+                            ? { ...store, status: newStatus, checkInTime, checkOutTime }
+                            : store
+                    )
+                );
+            };
+
+            // Функция для переключения чата
+            const toggleChat = () => {
+                setShowChat(!showChat);
+            };
+
+            return (
+                <div className="container">
+                    <header className="main-header">
+                        <h1 className="main-title">Система для мерчендайзера</h1>
+                        <p className="main-subtitle">Посещение торговых точек и отчетность</p>
+                    </header>
+
+                    {!workStarted ? (
+                        <button className="start-button" onClick={handleStartWork}>
+                            Начать работу
+                        </button>
+                    ) : (
+                        <div>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+                                <h2>Список торговых точек</h2>
+                                <button className="btn btn-primary" onClick={toggleChat}>
+                                    {showChat ? 'Скрыть чат' : 'Чат с менеджером'}
+                                </button>
+                            </div>
+
+                            {showChat ? (
+                                <Chat />
+                            ) : (
+                                <StoreList
+                                    stores={stores}
+                                    onStoreClick={handleStoreClick}
+                                />
+                            )}
+                        </div>
+                    )}
+
+                    {showModal && selectedStore && (
+                        <StoreModal
+                            store={selectedStore}
+                            onClose={handleCloseModal}
+                            onStatusUpdate={handleStoreStatusUpdate}
+                        />
+                    )}
+                </div>
+            );
+        };
+
+        // Точка входа
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
